@@ -1,7 +1,7 @@
 from django.urls import path
 from . import views
 
-app_name = 'urlshortner'
+app_name = 'urlshortener'
 urlpatterns = [
     path('', views.IndexListView.as_view(), name='index')
 ]

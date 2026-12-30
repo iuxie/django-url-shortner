@@ -3,7 +3,7 @@ from .models import Url
 from django.views import generic
 
 class IndexListView(generic.ListView):
-    template_name = 'urlshortner/index.html'
+    template_name = 'urlshortener/index.html'
     context_object_name = 'urls_list'
 
     def get_queryset(self):

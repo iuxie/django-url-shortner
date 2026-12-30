@@ -18,6 +18,6 @@ from django.contrib import admin
 from django.urls import path, include
 
 urlpatterns = [
-    path('urlshortner/', include('urlshortner.urls')),
+    path('urlshortener/', include('urlshortener.urls')),
     path('admin/', admin.site.urls),
 ]
