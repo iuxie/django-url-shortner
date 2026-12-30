@@ -1,5 +1,16 @@
 from django.shortcuts import render
-from django.http import HttpResponse
+from .models import Url
+from django.views import generic
 
-def index(request):
-    return HttpResponse('Encurtador de URL')
+class IndexListView(generic.ListView):
+    template_name = 'urlshortner/index.html'
+    context_object_name = 'urls_list'
+
+    def get_queryset(self):
+        return Url.objects.filter().order_by('access_count')[:5]
+
+def redirect_url(request, short_code):
+    pass
+
+def generate_url(request):
+    pass

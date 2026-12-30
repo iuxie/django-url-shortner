@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Encurtador de URL</title>
+</head>
+<body>
+    <div class="shortner-main">
+        <h1 class="shortner-main-title">Encurtador de URL</h1>
+
+    <form class="shortner-main-form">
+        <input
+                type="text"
+                id="original-url"
+                name="originalUrl"
+                placeholder="Cole sua a sua URL aqui (https://exemplo.com)"
+                required
+        >
+        <button type="submit">Gerar URL</button>
+    </form>
+    </div>
+
+    <div class="results-panel">
+        {% if urls_list %}
+            <aside id="results-panel-aside" class="results-panel" hidden>
+            <h2>URLs geradas</h2>
+            <table class="results-table">
+                <thead>
+                <tr>
+                    <th>Link curto</th>
+                    <th>Acessos</th>
+                    <th>Criado em</th>
+                </tr>
+                </thead>
+                <tbody id="results-body">
+                    {% for url in urls_list %}
+                        <tr>
+                            <td><a href="{{ url.original_url }}">link curto</a></td>
+                            <td>{{ url.access_count }}</td>
+                            <td>criado em yyyy/mm/dd as </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            </aside>
+        {% endif %}
+    </div>
+</body>
+</html>

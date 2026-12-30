@@ -3,5 +3,5 @@ from . import views
 
 app_name = 'urlshortner'
 urlpatterns = [
-    path('', views.index, name='index')
+    path('', views.IndexListView.as_view(), name='index')
 ]
