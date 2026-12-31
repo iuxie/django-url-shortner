@@ -7,4 +7,4 @@ class Url(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self) -> str:
-        return self.original_url
+        return self.original_url + ' - ' + self.short_code
